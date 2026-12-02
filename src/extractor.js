@@ -13,6 +13,14 @@
     try { return new URL(u, location.href).href; } catch { return undefined; }
   };
 
+  // SKU printed on the page, e.g. "SKU: 90327-5104" or "Item # AB-12".
+  const pageSku = () => {
+    const text = document.body ? (document.body.innerText || document.body.textContent || '') : '';
+    // the code must contain a digit, so words like "SKU number" are skipped
+    const m = text.match(/\b(?:SKU|Item\s*#|Art(?:icle)?\.?\s*(?:No\.?|#))\s*[:#]?\s*((?=[A-Z._\/-]*\d)[A-Z0-9][A-Z0-9._\/-]{2,40})/i);
+    return m ? m[1] : undefined;
+  };
+
   // "1.299,00" -> 1299, "$1,299.00" -> 1299, "1 299" -> 1299
   const parsePrice = (raw) => {
     if (raw === undefined || raw === null) return undefined;
@@ -56,8 +64,14 @@
     if (!product) return null;
     const variant = product.hasVariant ? [].concat(product.hasVariant)[0] || {} : {};
 
+    // Many stores list one Offer per variant (size/colour), each with its own SKU.
+    // Pick the variant the visitor has selected: its SKU appears in the URL or next to "SKU" on the page.
+    const offerSku = (o) => o && (o.sku || (o.itemOffered && o.itemOffered.sku));
     let offers = product.offers;
-    if (Array.isArray(offers)) offers = offers[0];
+    if (Array.isArray(offers)) {
+      const hints = [decodeURIComponent(location.href), pageSku() || ''].join(' ');
+      offers = offers.find((o) => offerSku(o) && hints.includes(offerSku(o))) || offers[0];
+    }
     if (offers && isType(offers, 'aggregateoffer')) {
       offers = { price: first(offers.lowPrice, offers.price), priceCurrency: offers.priceCurrency, availability: offers.availability };
     }
@@ -69,7 +83,7 @@
       name: clean(product.name),
       price: parsePrice(offers && first(offers.price, offers.lowPrice, offers.priceSpecification && offers.priceSpecification.price)),
       currency: offers && offers.priceCurrency,
-      sku: clean(first(product.sku, product.mpn, product.gtin13, product.gtin, variant.sku)),
+      sku: clean(first(offerSku(offers), product.sku, product.mpn, product.gtin13, product.gtin, variant.sku)),
       brand: clean(brand),
       image: abs(typeof image === 'string' ? image : image && (image.url || image.contentUrl)),
       availability: offers && offers.availability ? String(offers.availability).split('/').pop() : undefined,
@@ -119,6 +133,7 @@
     const symbol = priceText && (String(priceText).match(/[$€£¥₴₫]/) || [])[0];
     const symbols = { $: 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY', '₴': 'UAH', '₫': 'VND' };
     return {
+      sku: pageSku(),
       name: h1 ? clean(h1.textContent) : clean(document.title),
       price: parsePrice(priceText),
       currency: symbol ? symbols[symbol] : undefined,
