@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save to Sheet — Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { padding: 40px 16px; }
+    main { max-width: 560px; margin: 0 auto; display: grid; gap: 16px; }
+    .seg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; background: var(--track); padding: 4px; border-radius: 16px; }
+    .seg input { display: none; }
+    .seg label { margin: 0; text-align: center; padding: 9px; border-radius: 12px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .seg input:checked + label { background: var(--bamboo); color: var(--paper); }
+    .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px 12px; }
+    .fields label { display: flex; gap: 8px; align-items: center; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--paper); margin: 0; }
+    .fields input { width: auto; accent-color: #4A6B53; }
+    .bar { display: flex; gap: 8px; }
+    code { background: var(--track); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Save to Sheet · Settings</h1>
+
+  <section class="panel">
+    <label style="margin-top:0">Destination</label>
+    <div class="seg">
+      <input type="radio" name="dest" id="d-sheets" value="sheets"><label for="d-sheets">Google Sheets</label>
+      <input type="radio" name="dest" id="d-supabase" value="supabase"><label for="d-supabase">Supabase</label>
+    </div>
+
+    <div id="sheetsBox">
+      <label for="sheetsUrl">Apps Script web app URL</label>
+      <input id="sheetsUrl" placeholder="https://script.google.com/macros/s/…/exec">
+      <label for="sheetsToken">Secret token (same as in Code.gs)</label>
+      <input id="sheetsToken" placeholder="any long random string">
+      <p class="caption">Setup: paste <code>apps-script/Code.gs</code> into Extensions → Apps Script of your sheet, deploy as Web app, access “Anyone”.</p>
+    </div>
+
+    <div id="supabaseBox">
+      <label for="supabaseUrl">Project URL</label>
+      <input id="supabaseUrl" placeholder="https://xxxx.supabase.co">
+      <label for="supabaseKey">Anon / publishable key</label>
+      <input id="supabaseKey">
+      <label for="supabaseTable">Table</label>
+      <input id="supabaseTable" placeholder="saved_products">
+      <p class="caption">Run <code>supabase/schema.sql</code> first: it creates the table with an insert-only policy for this key.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label style="margin-top:0">Fields to save</label>
+    <div class="fields" id="fields"></div>
+  </section>
+
+  <div class="bar">
+    <button id="save">Save settings</button>
+    <button id="test" class="ghost">Send test row</button>
+  </div>
+  <div class="status" id="status"></div>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

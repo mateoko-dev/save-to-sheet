@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save to Sheet</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 360px; padding: 14px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .preview { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 12px; align-items: start; }
+    .thumb { width: 72px; height: 72px; border-radius: 16px; background: var(--track) center/cover no-repeat; }
+    .row { display: grid; grid-template-columns: minmax(0,1fr) 90px; gap: 8px; }
+    .actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-top: 14px; }
+    .meta { display: flex; justify-content: space-between; margin-top: 10px; }
+    #empty { display: none; text-align: center; padding: 24px 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Save to Sheet</h1>
+    <a href="#" id="openOptions" class="caption">Settings</a>
+  </header>
+
+  <div id="setup" class="panel" style="display:none">
+    <p class="muted" style="margin:0 0 12px">Choose where products go: a Google Sheet or a Supabase table.</p>
+    <button id="setupBtn" style="width:100%">Open settings</button>
+  </div>
+
+  <div id="main" class="panel">
+    <div class="preview">
+      <div class="thumb" id="thumb"></div>
+      <div>
+        <label for="name" style="margin-top:0">Name</label>
+        <input id="name" placeholder="Product name">
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="price">Price</label><input id="price" inputmode="decimal"></div>
+      <div><label for="currency">Currency</label><input id="currency" maxlength="3"></div>
+    </div>
+    <label for="sku">SKU</label>
+    <input id="sku">
+    <div class="actions">
+      <button id="save">Save to sheet</button>
+      <button id="reload" class="ghost" title="Read the page again">Rescan</button>
+    </div>
+    <div class="meta">
+      <span class="caption" id="source"></span>
+      <span class="caption" id="count"></span>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="empty" class="panel">
+    <p class="muted" style="margin:0">This page can't be read (browser pages and the Chrome Web Store are blocked for all extensions).</p>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
