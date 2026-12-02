@@ -12,4 +12,4 @@ Last updated: December 2, 2026
 
 **Sharing and sale.** No data is sold, shared with third parties, or used for advertising or creditworthiness.
 
-**Contact.** [your email]
+**Contact.** Open an issue: https://github.com/mateoko-dev/save-to-sheet/issues

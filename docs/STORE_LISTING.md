@@ -45,4 +45,4 @@ Save product information from the current web page to a spreadsheet or database 
 **Assets to prepare:**
 - Icon 128×128: `icons/icon128.png`
 - Screenshots 1280×800: popup on a real product page, the resulting Google Sheet, settings page
-- Privacy policy URL: https://github.com/mateoko-dev/save-to-sheet/blob/main/PRIVACY.md
+- Privacy policy URL: https://mateoko-dev.github.io/save-to-sheet/privacy.html
