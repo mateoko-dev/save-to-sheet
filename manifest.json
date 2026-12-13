@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Save to Sheet — Product Clipper",
   "short_name": "Save to Sheet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save product name, price, SKU, image and URL from any store page to Google Sheets or Supabase in one click.",
   "action": {
     "default_popup": "src/popup.html",

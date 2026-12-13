@@ -52,7 +52,9 @@ export async function sendProduct(product, s) {
       body: JSON.stringify({ token: s.sheetsToken, fields: s.fields, row })
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok || body.ok === false) throw new Error(body.error || `Google Sheets returned ${res.status}`);
+    if (res.status === 403) throw new Error('Google denied access. Re-authorize your Apps Script and check that the web app is open to Anyone.');
+    // Only an explicit ok counts: a Google sign-in page also answers 200.
+    if (!res.ok || body.ok !== true) throw new Error(body.error || `Google Sheets did not confirm the save (HTTP ${res.status}). Check the web app URL.`);
   } else {
     const base = s.supabaseUrl.replace(/\/$/, '');
     if (row.price === '') row.price = null;
