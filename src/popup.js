@@ -1,4 +1,5 @@
 import { getSettings, isConfigured, extractFromTab, sendProduct } from './lib.js';
+import { sheetUrl } from './google.js';
 
 const $ = (id) => document.getElementById(id);
 let product = null;
@@ -40,6 +41,10 @@ async function init() {
     $('main').style.display = 'none';
     return;
   }
+  if (settings.destination === 'google') {
+    $('openSheet').href = sheetUrl(settings.googleSheetId);
+    $('openSheet').style.display = 'inline';
+  }
   await scan();
 }
 
@@ -61,7 +66,7 @@ $('save').addEventListener('click', async () => {
     await sendProduct(edited, settings);
     const { savedCount } = await chrome.storage.sync.get('savedCount');
     $('count').textContent = `${savedCount} saved`;
-    setStatus(settings.destination === 'sheets' ? 'Saved to Google Sheets' : 'Saved to Supabase', 'ok');
+    setStatus(settings.destination === 'supabase' ? 'Saved to Supabase' : 'Saved to Google Sheets', 'ok');
   } catch (e) {
     setStatus(e.message, 'err');
   } finally {

@@ -77,7 +77,10 @@
     }
     if (!offers && variant.offers) offers = [].concat(variant.offers)[0];
     const image = [].concat(product.image || variant.image || [])[0];
-    const brand = product.brand && (typeof product.brand === 'string' ? product.brand : product.brand.name);
+    // A variant inside a ProductGroup often has no brand of its own: take it from the group.
+    const group = nodes.find((n) => isType(n, 'productgroup') && [].concat(n.hasVariant || []).includes(product));
+    const brandNode = product.brand || (group && group.brand);
+    const brand = brandNode && (typeof brandNode === 'string' ? brandNode : brandNode.name);
 
     return {
       name: clean(product.name),

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Save to Sheet — Product Clipper",
   "short_name": "Save to Sheet",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Save product name, price, SKU, image and URL from any store page to Google Sheets or Supabase in one click.",
   "action": {
     "default_popup": "src/popup.html",
@@ -23,7 +23,13 @@
     "type": "module"
   },
   "options_page": "src/options.html",
-  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "identity"
+  ],
   "host_permissions": [
     "https://script.google.com/*",
     "https://script.googleusercontent.com/*",
@@ -31,8 +37,18 @@
   ],
   "commands": {
     "save-product": {
-      "suggested_key": { "default": "Alt+Shift+S" },
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
       "description": "Save the product on the current page"
     }
+  },
+  "minimum_chrome_version": "106",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArw4CKDuDc0xTExnWShnSxIIkNWwH0jnkY7mKPqOvx+k+bKRC+KaeROAESgCJhODnr1GwVptHG4wDb90fdxM3XdB6kZ/D2oqUXrtmKeUuaJ8Omry10kIlww5ZZt+6bNtoe49EHOdDEHYrAQSE4ADM87/xPETCB48QHlmA1gQutXqXgPzsrpKflgh8huJyARsnp4tiLCSuN2EcagIK9lqu9W4aqF/2zNrdrbTbM9/aZYCnUOVfUGuIwR6qmefAngxdfA9y+7044+mPtHuFr84p6bpRqzRTgM1EL3/2NvlCf3T96RyXpZkr153sfNj+L6WdWqiYgjUnyDyed/fz6zYwGQIDAQAB",
+  "oauth2": {
+    "client_id": "727912289504-b0f82afn3esps7bh62ffpdlhtdiqjaes.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file"
+    ]
   }
 }

@@ -1,9 +1,13 @@
 // Shared by popup, options and the service worker.
+import { appendProduct } from './google.js';
 
 export const ALL_FIELDS = ['name', 'price', 'currency', 'sku', 'brand', 'image', 'availability', 'url', 'domain', 'saved_at'];
 
 export const DEFAULTS = {
-  destination: 'sheets',          // 'sheets' | 'supabase'
+  destination: 'google',          // 'google' | 'sheets' (Apps Script) | 'supabase'
+  googleConnected: false,
+  googleSheetId: '',              // spreadsheet created by the extension
+  googleTabId: 0,
   sheetsUrl: '',                  // Apps Script web app URL (ends with /exec)
   sheetsToken: '',                // shared secret checked by Code.gs
   supabaseUrl: '',                // https://<project>.supabase.co
@@ -23,6 +27,7 @@ export async function saveSettings(patch) {
 }
 
 export function isConfigured(s) {
+  if (s.destination === 'google') return s.googleConnected && !!s.googleSheetId;
   if (s.destination === 'sheets') return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(s.sheetsUrl);
   return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(s.supabaseUrl) && s.supabaseKey.length > 20;
 }
@@ -44,7 +49,9 @@ export async function sendProduct(product, s) {
   const row = pickFields(product, s.fields);
 
   let res;
-  if (s.destination === 'sheets') {
+  if (s.destination === 'google') {
+    await appendProduct(row, s);
+  } else if (s.destination === 'sheets') {
     // text/plain avoids a CORS preflight that Apps Script cannot answer
     res = await fetch(s.sheetsUrl, {
       method: 'POST',
